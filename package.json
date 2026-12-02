@@ -1,0 +1,15 @@
+{
+  "name": "thecircles-planner-guard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mechanical honesty guard for a local-LLM itinerary planner",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
