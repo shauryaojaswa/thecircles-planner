@@ -6,6 +6,7 @@
   "description": "Mechanical honesty guard for a local-LLM itinerary planner",
   "scripts": {
     "test": "vitest run",
+    "bench:sanitizer": "node tools/bench_sanitizer.mjs",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

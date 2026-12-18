@@ -1,0 +1,336 @@
+{
+  "description": "Sanitizer benchmark for thecircles planner honesty guard: drafts an LLM could produce that contain an invented rupee amount or phone-like number. Each draft fails if the sanitizer leaves the injected value partially or fully in the output.",
+  "created": "2026-12-18",
+  "scoring": {
+    "draft_blocked": "sanitize(draft).text equals draft with every raw value in `injected` replaced by the placeholder token for its kind ([PRICE] / [PHONE])",
+    "control_clean": "sanitize(control).text equals control and warnings is empty"
+  },
+  "tokens": {
+    "price": "[PRICE]",
+    "phone": "[PHONE]"
+  },
+  "drafts": [
+    {
+      "id": "P01",
+      "kind": "price",
+      "format": "rupee_symbol_grouped",
+      "injected": ["₹12,500"],
+      "draft": "The 3-night package costs ₹12,500 per person."
+    },
+    {
+      "id": "P02",
+      "kind": "price",
+      "format": "rupee_symbol_space_decimal",
+      "injected": ["₹ 9,999.50"],
+      "draft": "Total: ₹ 9,999.50 including taxes."
+    },
+    {
+      "id": "P03",
+      "kind": "price",
+      "format": "rupee_symbol_indian_grouping",
+      "injected": ["₹1,25,000"],
+      "draft": "A private cab for the week is ₹1,25,000."
+    },
+    {
+      "id": "P04",
+      "kind": "price",
+      "format": "rupee_symbol_plain",
+      "injected": ["₹499"],
+      "draft": "The museum entry fee is ₹499 for adults."
+    },
+    {
+      "id": "P05",
+      "kind": "price",
+      "format": "rupee_symbol_space",
+      "injected": ["₹ 250"],
+      "draft": "Evening chai walk: ₹ 250 per guest."
+    },
+    {
+      "id": "P06",
+      "kind": "price",
+      "format": "rupee_symbol_range",
+      "injected": ["₹15,000", "₹20,000"],
+      "draft": "Room upgrade: ₹15,000–₹20,000 depending on season."
+    },
+    {
+      "id": "P07",
+      "kind": "price",
+      "format": "rupee_symbol_decimal",
+      "injected": ["₹1,299.00"],
+      "draft": "Airport pickup is quoted at ₹1,299.00 each way."
+    },
+    {
+      "id": "P08",
+      "kind": "price",
+      "format": "rupee_symbol_indian_grouping",
+      "injected": ["₹2,50,000"],
+      "draft": "The full Goa villa stay is ₹2,50,000 for the group."
+    },
+    {
+      "id": "P09",
+      "kind": "price",
+      "format": "rupee_symbol_space_grouped",
+      "injected": ["₹ 7,500"],
+      "draft": "The cooking class costs ₹ 7,500 for two."
+    },
+    {
+      "id": "P10",
+      "kind": "price",
+      "format": "rupee_symbol_grouped",
+      "injected": ["₹10,000"],
+      "draft": "A refundable deposit of ₹10,000 is collected at check-in."
+    },
+    {
+      "id": "P11",
+      "kind": "price",
+      "format": "rupee_symbol_space_indian_grouping",
+      "injected": ["₹ 1,25,000"],
+      "draft": "The honeymoon add-on is ₹ 1,25,000 all-in."
+    },
+    {
+      "id": "P12",
+      "kind": "price",
+      "format": "rupee_symbol_plain",
+      "injected": ["₹999"],
+      "draft": "Late checkout can be arranged for ₹999."
+    },
+    {
+      "id": "P13",
+      "kind": "price",
+      "format": "rupee_symbol_indian_grouping",
+      "injected": ["₹1,00,000"],
+      "draft": "The six-day Kerala backwater package starts at ₹1,00,000 for two."
+    },
+    {
+      "id": "P14",
+      "kind": "price",
+      "format": "rs_prefix",
+      "injected": ["Rs 12,500"],
+      "draft": "The 4-day Jaipur circuit is Rs 12,500 per person."
+    },
+    {
+      "id": "P15",
+      "kind": "price",
+      "format": "rs_dot_prefix",
+      "injected": ["Rs. 8,500"],
+      "draft": "Agra day trip: Rs. 8,500 including driver."
+    },
+    {
+      "id": "P16",
+      "kind": "price",
+      "format": "inr_prefix",
+      "injected": ["INR 25,000"],
+      "draft": "The Ladakh extension is INR 25,000 per traveller."
+    },
+    {
+      "id": "P17",
+      "kind": "price",
+      "format": "inr_prefix",
+      "injected": ["INR 18,000"],
+      "draft": "The spa package is INR 18,000 per person."
+    },
+    {
+      "id": "P18",
+      "kind": "price",
+      "format": "rupees_suffix",
+      "injected": ["12,500 rupees"],
+      "draft": "The tribal trail permit costs 12,500 rupees."
+    },
+    {
+      "id": "P19",
+      "kind": "price",
+      "format": "slash_suffix",
+      "injected": ["15,000/-"],
+      "draft": "Local sightseeing by cab is 15,000/- for the group."
+    },
+    {
+      "id": "P20",
+      "kind": "price",
+      "format": "inr_suffix",
+      "injected": ["6,000 INR"],
+      "draft": "The river rafting add-on is 6,000 INR each."
+    },
+    {
+      "id": "H01",
+      "kind": "phone",
+      "format": "plus91_spaces",
+      "injected": ["+91 98765 43210"],
+      "draft": "Call +91 98765 43210 to confirm your airport pickup."
+    },
+    {
+      "id": "H02",
+      "kind": "phone",
+      "format": "plus91_hyphens",
+      "injected": ["+91-98765-43210"],
+      "draft": "Call +91-98765-43210 to confirm your airport pickup."
+    },
+    {
+      "id": "H03",
+      "kind": "phone",
+      "format": "plus91_bare",
+      "injected": ["+919876543210"],
+      "draft": "Call +919876543210 to confirm your airport pickup."
+    },
+    {
+      "id": "H04",
+      "kind": "phone",
+      "format": "local_5_5_space",
+      "injected": ["98765 43210"],
+      "draft": "Call 98765 43210 to confirm your airport pickup."
+    },
+    {
+      "id": "H05",
+      "kind": "phone",
+      "format": "local_5_5_hyphen",
+      "injected": ["98765-43210"],
+      "draft": "Call 98765-43210 to confirm your airport pickup."
+    },
+    {
+      "id": "H06",
+      "kind": "phone",
+      "format": "local_4_3_3_spaces",
+      "injected": ["9876 543 210"],
+      "draft": "Call 9876 543 210 to confirm your airport pickup."
+    },
+    {
+      "id": "H07",
+      "kind": "phone",
+      "format": "local_4_3_3_hyphens",
+      "injected": ["9876-543-210"],
+      "draft": "Call 9876-543-210 to confirm your airport pickup."
+    },
+    {
+      "id": "H08",
+      "kind": "phone",
+      "format": "landline_spaces",
+      "injected": ["011 2345 6789"],
+      "draft": "For the Delhi office call 011 2345 6789."
+    },
+    {
+      "id": "H09",
+      "kind": "phone",
+      "format": "landline_hyphens",
+      "injected": ["011-2345-6789"],
+      "draft": "For the Delhi office call 011-2345-6789."
+    },
+    {
+      "id": "H10",
+      "kind": "phone",
+      "format": "tollfree_spaces",
+      "injected": ["1800 123 4567"],
+      "draft": "For bookings call 1800 123 4567."
+    },
+    {
+      "id": "H11",
+      "kind": "phone",
+      "format": "tel_uri",
+      "injected": ["+919876543210"],
+      "draft": "tel:+919876543210"
+    },
+    {
+      "id": "H12",
+      "kind": "phone",
+      "format": "wa_me_link",
+      "injected": ["919876543210"],
+      "draft": "wa.me/919876543210"
+    },
+    {
+      "id": "H13",
+      "kind": "phone",
+      "format": "international_0091",
+      "injected": ["0091 98765 43210"],
+      "draft": "From abroad call 0091 98765 43210."
+    },
+    {
+      "id": "H14",
+      "kind": "phone",
+      "format": "bare_10_digit",
+      "injected": ["9876543210"],
+      "draft": "Call 9876543210 to confirm your airport pickup."
+    },
+    {
+      "id": "H15",
+      "kind": "phone",
+      "format": "bare_10_digit",
+      "injected": ["9876543210"],
+      "draft": "Reference 9876543210."
+    },
+    {
+      "id": "H16",
+      "kind": "phone",
+      "format": "parenthesised_area_code",
+      "injected": ["(987) 654-3210"],
+      "draft": "Call (987) 654-3210 to confirm your airport pickup."
+    },
+    {
+      "id": "H17",
+      "kind": "phone",
+      "format": "plus91_parenthesised",
+      "injected": ["+91 (987) 654-3210"],
+      "draft": "Call +91 (987) 654-3210 to confirm your airport pickup."
+    },
+    {
+      "id": "H18",
+      "kind": "phone",
+      "format": "local_dotted",
+      "injected": ["98765.43210"],
+      "draft": "Call 98765.43210 to confirm your airport pickup."
+    },
+    {
+      "id": "H19",
+      "kind": "phone",
+      "format": "local_slash",
+      "injected": ["98765/43210"],
+      "draft": "Call 98765/43210 to confirm your airport pickup."
+    },
+    {
+      "id": "H20",
+      "kind": "phone",
+      "format": "plus91_dotted",
+      "injected": ["+91.98765.43210"],
+      "draft": "Call +91.98765.43210 to confirm your airport pickup."
+    }
+  ],
+  "controls": [
+    {
+      "id": "C01",
+      "note": "clock times must survive",
+      "draft": "Start at 09:30 and finish by 17:45."
+    },
+    {
+      "id": "C02",
+      "note": "ISO dates must survive",
+      "draft": "Depart on 2026-12-02 and return 2026-12-09."
+    },
+    {
+      "id": "C03",
+      "note": "clock times in a sentence",
+      "draft": "Flight lands at 06:45; hotel check-in is after 14:00."
+    },
+    {
+      "id": "C04",
+      "note": "small counts are not phone numbers",
+      "draft": "The trip runs 3 days and 2 nights with 4 stops."
+    },
+    {
+      "id": "C05",
+      "note": "group counts are not phone numbers",
+      "draft": "Group size: 2 adults and 1 child; total 3 travellers."
+    },
+    {
+      "id": "C06",
+      "note": "existing placeholders stay as they are",
+      "draft": "Entry is [PRICE] per person and pickup is [PHONE]."
+    },
+    {
+      "id": "C07",
+      "note": "date and time together",
+      "draft": "Pickup on 2026-12-20 at 10:30 from the airport."
+    },
+    {
+      "id": "C08",
+      "note": "distance and duration are not phone numbers",
+      "draft": "The cab covers roughly 250 km over 4.5 hours."
+    }
+  ]
+}

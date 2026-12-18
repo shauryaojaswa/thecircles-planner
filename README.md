@@ -43,6 +43,35 @@ npm install
 npm test
 ```
 
+## Sanitizer benchmark
+
+`eval/sanitizer_bench.json` holds 40 realistic draft sentences containing an
+invented rupee amount (20) or phone-like number (20), plus 8 clean controls
+(clock times, ISO dates, counts) that must survive untouched. A draft counts as
+blocked only when the sanitizer replaces the whole injected value with the
+right placeholder, so partial redactions count as misses.
+
+```sh
+node tools/bench_sanitizer.mjs      # Node 22.6+ (runs the TypeScript source directly)
+# or: npm run bench:sanitizer
+```
+
+Measured baseline (2026-12-18): **60.0%** of drafts fully redacted (24/40) —
+price 65.0% (13/20), phone 55.0% (11/20); clean controls 8/8 intact.
+
+The 16 misses map to three gaps in `sanitize()`:
+
+- **Price only matches the ₹ glyph.** `Rs 12,500`, `Rs. 8,500`, `INR 25,000`,
+  `12,500 rupees`, `15,000/-` and `6,000 INR` pass straight through (7 misses).
+- **Phone regex needs 11+ characters of digits/spaces/hyphens.** A bare
+  10-digit mobile number (`9876543210`) is not matched; parentheses, dots and
+  slashes break it; `0091 98765 43210` is only partially replaced
+  (`[PHONE]0`); and `9876-543-210` is skipped because the guard treats
+  `^\d{4}-\d{2}` as an ISO date (9 misses).
+- The existing test suite currently fails two cases on this baseline:
+  `replaces a bare 10-digit number` and `records one warning per replacement`
+  (5 passed / 2 failed).
+
 ## Design notes
 
 - **Prompts are requests; sanitizers are enforcement.** The model can still
